@@ -8,5 +8,5 @@ Files that differ between repositories, such as `README.md`, `CONTRIBUTING.md`, 
 
 ## Development
 
-The repository includes a Dev Container (`.devcontainer/devcontainer.json`) with the GitHub CLI and Claude Code.
+The repository includes a Dev Container (`.devcontainer/devcontainer.json`) with the GitHub CLI and Claude Code. Conventions for agents, and for commits and pull requests, are in [AGENTS.md](AGENTS.md).
 

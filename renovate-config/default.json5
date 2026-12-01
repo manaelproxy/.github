@@ -1,0 +1,53 @@
+// Renovate settings shared by the repositories of the manaelproxy organization.
+//
+// A repository extends this preset from its own config with
+//   extends: ['github>manaelproxy/.github//renovate-config/default.json5']
+// and keeps only the settings specific to it. The full path, extension
+// included, is required: without a file name Renovate looks up `default.json`.
+//
+// Array options that are not mergeable, such as `postUpdateOptions`, are
+// replaced rather than combined when a repository sets them, so they are left
+// to each repository.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices',
+    // Update `*_VERSION` variables in workflow files that carry a
+    // `# renovate: datasource=... depName=...` comment.
+    'customManagers:githubActionsVersions',
+    // Minor and patch updates merge on their own once every status check
+    // passes, through GitHub's auto-merge (`platformAutomerge` below).
+    ':automergeMinor',
+    ':automergeRequireAllStatusChecks',
+    ':combinePatchMinorReleases',
+    ':disableRateLimiting',
+    ':enableVulnerabilityAlertsWithLabel(security)',
+    ':label(dependencies)',
+    ':maintainLockFilesWeekly',
+    ':prImmediately',
+    ':preserveSemverRanges',
+    ':reviewer(ykzts)',
+    ':renovatePrefix',
+    // Changes to external dependencies are `build` in the Conventional Commits
+    // types of the Angular convention.
+    ':semanticCommitTypeAll(build)',
+    ':separateMultipleMajorReleases',
+    ':timezone(Asia/Tokyo)',
+  ],
+  dependencyDashboard: {
+    labels: ['dependencies'],
+  },
+  lockFileMaintenance: {
+    extends: [':semanticCommitType(build)'],
+  },
+  packageRules: [
+    {
+      description: 'Keep go.mod language version pinned for CI floor',
+      enabled: false,
+      matchDatasources: ['golang-version'],
+      matchManagers: ['gomod'],
+    },
+  ],
+  platformAutomerge: true,
+  rebaseWhen: 'conflicted',
+}
